@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Science Notebook</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+margin:0;
+font-family:'Courier New',monospace;
+background:#f0f9ff;
+padding:30px;
+}
+
+.notepad{
+max-width:750px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 10px 30px rgba(0,0,0,.1);
+line-height:1.8;
+}
+
+h1{text-align:center;}
+
+.progress{
+background:#eee;
+border-radius:20px;
+overflow:hidden;
+margin-bottom:15px;
+}
+
+.bar{
+height:15px;
+width:0%;
+background:#60a5fa;
+transition:.3s;
+}
+
+label{display:block;}
+
+.popup{
+position:fixed;
+bottom:20px;
+right:20px;
+background:white;
+padding:18px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+display:none;
+}
+
+button{
+margin-top:20px;
+padding:8px 18px;
+border:none;
+border-radius:20px;
+background:#60a5fa;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="notepad">
+
+<h1>Science Topics</h1>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+<label><input type="checkbox"> Health: The Ultimate Treasure</label>
+<label><input type="checkbox"> Exploring Forces</label>
+<label><input type="checkbox"> Nature of Matter: Elements, Compounds & Mixtures</label>
+<label><input type="checkbox"> The Amazing World of Solutes, Solvents & Solutions</label>
+<label><input type="checkbox"> Light: Mirrors and Lenses</label>
+<label><input type="checkbox"> Keeping Time with Skies</label>
+<label><input type="checkbox"> How Nature Works in Harmony</label>
+<label><input type="checkbox"> Our Home: Earth – A Unique Life Sustaining Planet</label>
+
+<button onclick="window.location.href='index.html'">Back to Portal</button>
+
+</div>
+
+<div class="popup" id="popup"></div>
+
+<script>
+const boxes=document.querySelectorAll('input[type="checkbox"]');
+const popup=document.getElementById("popup");
+const animal=localStorage.getItem("chosenAnimal")||"🐸 Froggy";
+
+boxes.forEach((box,i)=>{
+const saved=localStorage.getItem("science"+i);
+if(saved==="true") box.checked=true;
+
+box.addEventListener("change",()=>{
+localStorage.setItem("science"+i,box.checked);
+if(box.checked){celebrate();}
+update();
+});
+});
+
+function celebrate(){
+popup.innerHTML=animal+" says: SCIENCE CONQUERED.";
+popup.style.display="block";
+setTimeout(()=>{popup.style.display="none";},2000);
+}
+
+function update(){
+const total=boxes.length;
+const checked=document.querySelectorAll('input[type="checkbox"]:checked').length;
+document.getElementById("bar").style.width=(checked/total*100)+"%";
+}
+
+update();
+</script>
+
+</body>
+</html>

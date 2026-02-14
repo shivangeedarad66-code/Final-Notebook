@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Hindi Notebook</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+margin:0;
+font-family:'Courier New',monospace;
+background:#f0f9ff;
+padding:30px;
+}
+
+.notepad{
+max-width:750px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 10px 30px rgba(0,0,0,.1);
+line-height:1.8;
+}
+
+h1{text-align:center;}
+
+.progress{
+background:#eee;
+border-radius:20px;
+overflow:hidden;
+margin-bottom:15px;
+}
+
+.bar{
+height:15px;
+width:0%;
+background:#60a5fa;
+transition:.3s;
+}
+
+label{display:block;}
+
+.popup{
+position:fixed;
+bottom:20px;
+right:20px;
+background:white;
+padding:18px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.2);
+display:none;
+}
+
+button{
+margin-top:20px;
+padding:8px 18px;
+border:none;
+border-radius:20px;
+background:#60a5fa;
+cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="notepad">
+
+<h1>Hindi Topics</h1>
+
+<div class="progress">
+<div class="bar" id="bar"></div>
+</div>
+
+<label><input type="checkbox"> हररद्वार</label>
+<label><input type="checkbox"> एक टोकरी भर गमट्टी</label>
+<label><input type="checkbox"> नए मेहमान</label>
+<label><input type="checkbox"> कबीर के दोहे</label>
+<label><input type="checkbox"> मत बाँधो</label>
+<label><input type="checkbox"> आदमी का अनुपात</label>
+<label><input type="checkbox"> पंच परमेश्वर</label>
+<label><input type="checkbox"> पर्यायवाची (1–30)</label>
+<label><input type="checkbox"> विलोम शब्द (1–30)</label>
+<label><input type="checkbox"> अनेकार्थी शब्द (1–15)</label>
+<label><input type="checkbox"> वाक्यांश के लिये एक शब्द (1–30)</label>
+<label><input type="checkbox"> मुहावरे (1–30)</label>
+<label><input type="checkbox"> मंत्र</label>
+<label><input type="checkbox"> दूध का दाम</label>
+<label><input type="checkbox"> परीक्षा</label>
+<label><input type="checkbox"> मुक्तिधन</label>
+
+
+<button onclick="window.location.href='index.html'">Back to Portal</button>
+
+</div>
+
+<div class="popup" id="popup"></div>
+
+<script>
+const boxes=document.querySelectorAll('input[type="checkbox"]');
+const popup=document.getElementById("popup");
+const animal=localStorage.getItem("chosenAnimal")||"🐸 Froggy";
+
+boxes.forEach((box,i)=>{
+const saved=localStorage.getItem("science"+i);
+if(saved==="true") box.checked=true;
+
+box.addEventListener("change",()=>{
+localStorage.setItem("Hindi"+i,box.checked);
+if(box.checked){celebrate();}
+update();
+});
+});
+
+function celebrate(){
+popup.innerHTML=animal+" says: HINDI CONQUERED.";
+popup.style.display="block";
+setTimeout(()=>{popup.style.display="none";},2000);
+}
+
+function update(){
+const total=boxes.length;
+const checked=document.querySelectorAll('input[type="checkbox"]:checked').length;
+document.getElementById("bar").style.width=(checked/total*100)+"%";
+}
+
+update();
+</script>
+
+</body>
+</html>

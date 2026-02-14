@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Study Portal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+margin:0;
+font-family:'Courier New',monospace;
+background:linear-gradient(135deg,#ffd6ec,#e0f7fa);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+overflow:hidden;
+}
+
+h1{
+font-size:28px;
+text-align:center;
+margin-bottom:10px;
+}
+
+.quote{
+font-size:14px;
+margin-bottom:30px;
+opacity:0.7;
+}
+
+.buttons{
+display:flex;
+flex-wrap:wrap;
+gap:15px;
+justify-content:center;
+}
+
+button{
+padding:12px 22px;
+border:none;
+border-radius:25px;
+background:white;
+cursor:pointer;
+box-shadow:0 8px 20px rgba(0,0,0,.1);
+transition:.3s;
+font-family:'Courier New',monospace;
+}
+
+button:hover{
+transform:translateY(-3px);
+}
+
+select{
+margin-top:20px;
+padding:8px;
+border-radius:15px;
+border:none;
+}
+
+.floating{
+position:absolute;
+width:20px;
+height:20px;
+background:white;
+border-radius:50%;
+opacity:.4;
+animation:float 6s infinite ease-in-out;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-40px);}
+100%{transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<h1>YOU DIDN'T COME THIS FAR TO ONLY COME THIS FAR.</h1>
+<div class="quote">Now go slay that syllabus.</div>
+
+<div class="buttons">
+<button onclick="goTo('english.html')">English</button>
+<button onclick="goTo('math.html')">Mathematics</button>
+<button onclick="goTo('science.html')">Science</button>
+<button onclick="goTo('hindi.html')">Hindi</button>
+</div>
+
+<select onchange="setAnimal(this.value)">
+<option value="🐸 Froggy">Froggy</option>
+<option value="🐰 Bunnyboo">Bunnyboo</option>
+<option value="🐱 Kittykins">Kittykins</option>
+<option value="🐼 Pandie">Pandie</option>
+<option value="🐥 Chicklet">Chicklet</option>
+</select>
+
+<script>
+function goTo(page){
+window.location.href=page;
+}
+
+function setAnimal(animal){
+localStorage.setItem("chosenAnimal",animal);
+}
+
+for(let i=0;i<15;i++){
+let bubble=document.createElement("div");
+bubble.classList.add("floating");
+bubble.style.left=Math.random()*100+"vw";
+bubble.style.top=Math.random()*100+"vh";
+bubble.style.animationDuration=(4+Math.random()*4)+"s";
+document.body.appendChild(bubble);
+}
+</script>
+
+</body>
+</html>
